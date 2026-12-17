@@ -1,0 +1,24 @@
+# Avance y pendientes
+
+Léase primero al retomar el proyecto.
+
+## Estado al 17 de diciembre de 2026
+
+Primera versión completa. **Sin publicar en el dominio.**
+
+## Antes de publicar
+
+1. **Logo:** recibir el archivo y reemplazar el símbolo provisional ([pasos](DISENO.md)).
+2. **Correo comercial:** definirlo en `config/sitio.js`.
+3. **Razón social:** confirmar contra el certificado de existencia y representación legal que es «Global Business Work S.A.S.». Aparece en la autorización de datos, el pie y los datos para buscadores.
+4. **Textos de servicios:** que la firma los apruebe, en especial la regla de independencia entre contabilidad y revisoría fiscal o auditoría.
+5. **Política de datos:** aprobarla y enlazarla en `politicaDatos`. La autorización ya cita la Ley 1581 de 2012.
+6. **Celulares:** completar el [protocolo](PROTOCOLO-CELULARES.md) en un iPhone y un Android.
+7. **Publicación:** autorizar el cambio del dominio ([pasos](DESPLIEGUE.md)).
+
+## Limitaciones conocidas
+
+- El sitio no sabe si un mensaje se envió ni si se recibió.
+- No consulta disponibilidad ni confirma reuniones.
+- Las fuentes dependen de Google Fonts.
+- La constancia de autorización tiene límites como prueba. Ver [Flujo comercial](FLUJO-COMERCIAL.md).
