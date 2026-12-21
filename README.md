@@ -10,7 +10,7 @@ Página comercial de Global Business Work S.A.S. Es un sitio estático (HTML, CS
 | `config/sitio.js` | WhatsApp, correo, teléfonos, servicios del formulario y política de datos |
 | `assets/css/` | `base.css` (sistema de diseño) y `sitio.css` (secciones) |
 | `assets/js/` | Navegación, movimiento, mensajes, conversación guiada y analítica |
-| `assets/brand/`, `assets/images/` | Símbolo provisional, iconos y trazos |
+| `assets/brand/`, `assets/images/` | Logo, mundo, iconos y trazos |
 | `tests/`, `.github/workflows/` | Pruebas automáticas |
 | `tools/` | Preparar la publicación y la versión de revisión, servidor local y generadores de imágenes |
 | `docs/` | Documentación del proyecto |
@@ -31,7 +31,7 @@ Luego abra <http://localhost:4174>. Para verlo en un celular de la misma red, ag
 - **Correo:** escríbalo en `correo`, dentro de `config/sitio.js`. El canal y el botón de envío aparecen solos.
 - **Servicios:** edite la sección `servicios` de `index.html` y la lista `necesidades` de `config/sitio.js`. Comparten identificador.
 - **Política de datos:** cuando esté aprobada, escriba su dirección en `politicaDatos`. Los enlaces aparecen solos.
-- **Logo:** ver [Sistema de diseño](docs/DISENO.md).
+- **Logo y colores:** ver [Sistema de diseño](docs/DISENO.md), que resume el manual de marca.
 
 ## Trabajar y revertir
 
