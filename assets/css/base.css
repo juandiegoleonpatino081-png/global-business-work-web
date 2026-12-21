@@ -1,30 +1,33 @@
 /* Sistema de diseño: variables, tipografía, botones y utilidades. Ver docs/DISENO.md */
 
 /* Respaldo con métricas ajustadas: reduce los saltos mientras cargan las fuentes */
-@font-face{font-family:"Titulares respaldo";src:local("Arial");size-adjust:98.3%;ascent-override:103.8%;descent-override:31.5%;line-gap-override:0%}
+@font-face{font-family:"Titulares respaldo";src:local("Arial");size-adjust:99%;ascent-override:95.9%;descent-override:25.2%;line-gap-override:0%}
 @font-face{font-family:"Texto respaldo";src:local("Arial");size-adjust:100%;ascent-override:100%;descent-override:30%;line-gap-override:0%}
 
 :root{
-  --fondo:#0a1727;
-  --fondo-2:#10223a;
-  --linea-oscura:#263a54;
-  --claro:#f4f7fa;
-  --linea-clara:#cfd8e2;
-  --tinta:#0e1b2b;
-  --gris:#51606f;
-  --gris-sobre-fondo:#a9b8c8;
-  --acento:#8fc1e8;
-  --acento-claro:#b9dbf5;
-  --acento-tinta:#1d5c91;
-  --error:#f0a195;
+  --fondo:#396288;
+  --fondo-2:#2f5577;
+  --linea-oscura:#5d86ab;
+  --claro:#f6f7f8;
+  --linea-clara:#e3e3e3;
+  --tinta:#1f3a55;
+  --gris:#5e6268;
+  --gris-sobre-fondo:#e1edf6;
+  --acento:#97d4e5;
+  --acento-claro:#b2f1f9;
+  --acento-tinta:#396288;
+  --error:#ffd6cf;
 
   --titulares:"Titulares respaldo",system-ui,sans-serif;
   --texto:"Texto respaldo",system-ui,sans-serif;
 
-  --t-xl:clamp(2.35rem,6.1vw,5.75rem);
+  --t-xl:clamp(2.6rem,7.3vw,6.75rem);
   --t-l:clamp(2.1rem,4.7vw,4.25rem);
   --t-m:clamp(1.45rem,2.7vw,2.35rem);
   --t-s:1.35rem;
+  --t-sub:clamp(1.35rem,1.8vw,1.6rem);   /* subtítulos de valores y pasos */
+  --t-cuerpo:clamp(1.125rem,1.35vw,1.25rem); /* texto bajo esos subtítulos y en los servicios */
+  --t-intro:clamp(1.2rem,1.6vw,1.4rem); /* introducción de cada sección */
 
   --aire:clamp(88px,13vw,184px);
   --borde:clamp(20px,4.5vw,64px);
@@ -32,8 +35,8 @@
   color-scheme:light;
 }
 /* fuentes.js agrega la clase cuando ambas están listas y nadie está tocando la página */
-:root.con-fuentes{--titulares:"Red Hat Display","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}
-@media (scripting:none){:root{--titulares:"Red Hat Display","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}}
+:root.con-fuentes{--titulares:"Figtree","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}
+@media (scripting:none){:root{--titulares:"Figtree","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
@@ -45,19 +48,19 @@ h1,h2,h3{font-family:var(--titulares);font-weight:400;letter-spacing:-.025em;lin
 h2{font-size:var(--t-l)}
 a{color:inherit}
 a,button,input,label,select{touch-action:manipulation}
-::selection{background:var(--acento);color:var(--fondo)}
+::selection{background:var(--acento);color:var(--tinta)}
 :focus-visible{outline:2px solid var(--acento);outline-offset:4px;border-radius:3px}
 .nosotros :focus-visible,.servicios :focus-visible,.directo :focus-visible{outline-color:var(--acento-tinta)}
 h3[tabindex]:focus{outline:none}
 .marco{width:100%;max-width:1440px;margin-inline:auto;padding-inline:var(--borde)}
 .simbolos{position:absolute}
-.salto{position:fixed;left:16px;top:-80px;z-index:60;background:var(--acento);color:var(--fondo);padding:12px 18px;font-weight:600}
+.salto{position:fixed;left:16px;top:-80px;z-index:60;background:var(--acento);color:var(--tinta);padding:12px 18px;font-weight:600}
 .salto:focus{top:12px}
 
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:.5em 1.6em;border:1px solid transparent;border-radius:3px;font:600 1rem/1.2 var(--texto);text-align:center;text-decoration:none;cursor:pointer;background:none;color:inherit;transition:background-color .25s,border-color .25s,color .25s,transform .2s var(--salida)}
 .boton:active{transform:translateY(1px)}
-.boton-principal{background:var(--acento);color:var(--fondo)}
-.boton-linea{border-color:#4c6785;color:#fff}
+.boton-principal{background:var(--acento);color:var(--tinta)}
+.boton-linea{border-color:#a9c6dc;color:#fff}
 .boton-menor{min-height:44px;padding-inline:1.2em;font-size:.95rem}
 .texto{min-height:44px;padding:0 4px;border:0;background:none;color:inherit;font:500 1rem/1.2 var(--texto);text-decoration:underline;text-decoration-color:var(--acento);text-underline-offset:.35em;cursor:pointer}
 @media (hover:hover){

@@ -13,4 +13,7 @@ Add-Type -AssemblyName System.Drawing
 $src = [Drawing.Image]::FromFile("$raiz\assets\brand\icono-512.png")
 $bmp = New-Object Drawing.Bitmap 180, 180
 $g = [Drawing.Graphics]::FromImage($bmp); $g.InterpolationMode = 'HighQualityBicubic'; $g.DrawImage($src, 0, 0, 180, 180)
-$bmp.Save("$raiz\assets\brand\icono-180.png", [Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $src.Dispose()
+$bmp.Save("$raiz\assets\brand\icono-180.png", [Drawing.Imaging.ImageFormat]::Png); $g.Dispose()
+$p = New-Object Drawing.Bitmap 64, 64
+$h = [Drawing.Graphics]::FromImage($p); $h.InterpolationMode = 'HighQualityBicubic'; $h.DrawImage($src, 0, 0, 64, 64)
+$p.Save("$raiz\assets\brand\icono-64.png", [Drawing.Imaging.ImageFormat]::Png); $h.Dispose(); $src.Dispose()

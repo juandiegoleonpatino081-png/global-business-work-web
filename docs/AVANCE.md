@@ -6,9 +6,8 @@ Léase primero al retomar el proyecto.
 
 Primera versión completa. **Sin publicar en el dominio.**
 
-## Antes de publicar
-
-1. **Logo:** recibir el archivo y reemplazar el símbolo provisional ([pasos](DISENO.md)).
+1. **Alcance de servicios:** el manual de marca presenta a Global como enfocada en el alquiler de espacios para oficinas. Confirmar si ese servicio debe aparecer en la página.
+1. **Logo en SVG:** el sitio usa el logo recortado del manual. Pedir el archivo vectorial a la agencia ([detalle](DISENO.md)).
 2. **Correo comercial:** definirlo en `config/sitio.js`.
 3. **Razón social:** confirmar contra el certificado de existencia y representación legal que es «Global Business Work S.A.S.». Aparece en la autorización de datos, el pie y los datos para buscadores.
 4. **Textos de servicios:** que la firma los apruebe, en especial la regla de independencia entre contabilidad y revisoría fiscal o auditoría.

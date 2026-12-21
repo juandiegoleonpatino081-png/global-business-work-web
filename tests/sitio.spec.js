@@ -37,7 +37,7 @@ async function completar(page, nombre = "Ana Muñoz") {
 test("abre, muestra el mensaje principal y no desborda", async ({ page }) => {
   await page.goto("/");
   await expect(page).toHaveTitle(/Global Business Work/);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Contabilidad, impuestos y nómina en orden.");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Soluciones empresariales integrales.");
   await expect(page.locator(".portada .boton-principal")).toBeInViewport({ ratio: 1 });
   for (const w of [320, 375, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width: w, height: 800 });

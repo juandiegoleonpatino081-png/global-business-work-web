@@ -25,7 +25,7 @@
   function pedir() {
     if (pedido) return;
     pedido = true;
-    Promise.all([document.fonts.load('400 1em "Red Hat Display"'), document.fonts.load('400 1em "Hanken Grotesk"')])
+    Promise.all([document.fonts.load('400 1em "Figtree"'), document.fonts.load('400 1em "Hanken Grotesk"')])
       .then(function (r) { if (r[0].length && r[1].length) aplicar(); }, function () { /* sin red: queda el respaldo */ });
   }
   hoja.addEventListener("load", pedir);
