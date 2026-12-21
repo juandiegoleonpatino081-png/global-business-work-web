@@ -2,11 +2,10 @@
 
 Léase primero al retomar el proyecto.
 
-## Estado al 17 de diciembre de 2026
+## Estado al 21 de diciembre de 2026
 
-Primera versión completa. **Sin publicar en el dominio.**
+Marca oficial aplicada y diseño alineado con Lion Consulting. **Sin publicar en el dominio.**
 
-1. **Alcance de servicios:** el manual de marca presenta a Global como enfocada en el alquiler de espacios para oficinas. Confirmar si ese servicio debe aparecer en la página.
 1. **Logo en SVG:** el sitio usa el logo recortado del manual. Pedir el archivo vectorial a la agencia ([detalle](DISENO.md)).
 2. **Correo comercial:** definirlo en `config/sitio.js`.
 3. **Razón social:** confirmar contra el certificado de existencia y representación legal que es «Global Business Work S.A.S.». Aparece en la autorización de datos, el pie y los datos para buscadores.
@@ -14,6 +13,10 @@ Primera versión completa. **Sin publicar en el dominio.**
 5. **Política de datos:** aprobarla y enlazarla en `politicaDatos`. La autorización ya cita la Ley 1581 de 2012.
 6. **Celulares:** completar el [protocolo](PROTOCOLO-CELULARES.md) en un iPhone y un Android.
 7. **Publicación:** autorizar el cambio del dominio ([pasos](DESPLIEGUE.md)).
+
+## Decisiones de la firma
+
+- **Alquiler de oficinas:** el manual de marca lo menciona, pero no aparece en la página. Decidido el 21 de diciembre de 2026.
 
 ## Limitaciones conocidas
 
