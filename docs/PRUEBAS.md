@@ -17,6 +17,7 @@ Chrome y Firefox de escritorio, y perfiles emulados de Pixel 7, iPhone 14 e iPad
 - WhatsApp, teléfonos y correo (también el caso de correo sin configurar). Se verifica el enlace; no se envía nada.
 - Validación, edición sin pérdidas, textos largos, doble toque y constancia de autorización.
 - Teclado, accesibilidad automática (axe), movimiento reducido y página sin JavaScript.
+- Asistente: respuestas, privacidad de lo escrito, enlaces al formulario y accesibilidad.
 - Que no se publiquen `docs/`, `tests/` ni `tools/`, y que no haya claves en el repositorio.
 
 No hay reintentos: una falla esporádica debe verse. `estabilidad` repite los recorridos sensibles ocho veces. `lighthouse` mide rendimiento, accesibilidad y SEO en laboratorio.

@@ -2,26 +2,25 @@
 
 ## Hoy
 
-Nada está publicado. El dominio `globalbusinesswork.com.co` muestra el sitio anterior, hecho con el creador de páginas de GoDaddy.
+El sitio está en GitHub Pages: <https://juandiegoleonpatino081-png.github.io/global-business-work-web/>. Autorizado el 22 de diciembre de 2026.
 
-## Propuesta
+El dominio `globalbusinesswork.com.co` **todavía muestra el sitio anterior**, hecho con el creador de páginas de GoDaddy.
 
-GitHub Pages, sin costo mientras el repositorio sea público. Se publica solo la carpeta que arma `tools/preparar-publicacion.sh`, con una lista de lo permitido. El flujo está en [`propuestas/publicar.yml`](propuestas/publicar.yml) y **no está activado**.
+## Cómo se publica
 
-## Pasos (requieren autorización de la firma)
+Cada cambio que se fusiona en `main` se publica solo, con [`publicar.yml`](../.github/workflows/publicar.yml). GitHub Pages no tiene costo mientras el repositorio sea público. Se publica solo la carpeta que arma `tools/preparar-publicacion.sh`, con una lista de lo permitido.
 
-1. Complete los pendientes de [AVANCE.md](AVANCE.md).
-2. En **Settings → Pages → Source**, elija *GitHub Actions*.
-3. Mueva `docs/propuestas/publicar.yml` a `.github/workflows/publicar.yml` mediante un Pull Request y fusiónelo.
-4. Revise la versión temporal en la dirección `github.io` que muestra Actions.
-5. Verifique el dominio en los ajustes de la cuenta de GitHub y escríbalo en **Settings → Pages → Custom domain**.
-6. En GoDaddy, anote los registros DNS actuales y cambie **solo** los del sitio web, según la guía de GitHub Pages. **No toque los registros MX ni TXT: sostienen el correo de la firma.**
-7. Cuando el certificado esté listo, active *Enforce HTTPS*.
+## Pasar al dominio (requiere autorización de la firma)
+
+1. Complete los pendientes de [AVANCE.md](AVANCE.md) y revise la versión publicada en `github.io`.
+2. Verifique el dominio en los ajustes de la cuenta de GitHub y escríbalo en **Settings → Pages → Custom domain**.
+3. En GoDaddy, anote los registros DNS actuales y cambie **solo** los del sitio web, según la guía de GitHub Pages. **No toque los registros MX ni TXT: sostienen el correo de la firma.**
+4. Cuando el certificado esté listo, active *Enforce HTTPS*.
 
 ## Revertir
 
 - **Contenido:** botón **Revert** en el Pull Request fusionado.
-- **Dominio:** restaure en GoDaddy los registros anotados en el paso 6. No cancele el sitio anterior hasta confirmar el nuevo.
+- **Dominio:** restaure en GoDaddy los registros anotados en el paso 3. No cancele el sitio anterior hasta confirmar el nuevo.
 
 ## Revisarla sin publicar
 

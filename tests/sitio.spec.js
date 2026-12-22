@@ -222,6 +222,14 @@ test("respeta movimiento reducido", async ({ page }) => {
   await expect(page.locator(".frases a").last()).toHaveCSS("opacity", "1");
 });
 
+test("digitalización: tres frentes y enlace al Gestor de Facturas", async ({ page }) => {
+  await page.goto("/#digital");
+  await expect(page.locator("#t-digital")).toHaveText("Menos digitación. Más tiempo para revisar.");
+  await expect(page.locator("#digital .frentes li")).toHaveCount(3);
+  await expect(page.locator("#digital .frentes li").first()).toHaveCSS("opacity", "1");
+  await expect(page.locator("#digital .frentes a")).toHaveAttribute("href", "https://lionconsulting.com.co/gestor/index.html");
+});
+
 test("sin enlaces rotos y con recursos presentes", async ({ page, request }) => {
   await page.goto("/");
   const refs = await page.evaluate(() => [...document.querySelectorAll("[href],[src]")].map((e) => e.getAttribute("href") || e.getAttribute("src")));

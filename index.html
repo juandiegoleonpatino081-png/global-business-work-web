@@ -8,7 +8,7 @@
 <title>Global Business Work | Contabilidad, impuestos, nómina y revisoría fiscal en Bogotá</title>
 <meta name="description" content="Contabilidad y outsourcing, impuestos, nómina, auditoría y revisoría fiscal para empresas en Colombia. Hablemos de lo que necesita su empresa.">
 <link rel="canonical" href="https://globalbusinesswork.com.co/">
-<meta name="theme-color" content="#396288">
+<meta name="theme-color" content="#0e1e2e">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Global Business Work">
@@ -26,21 +26,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/sitio.css">
+<link rel="stylesheet" href="assets/css/vidrio.css">
+<link rel="stylesheet" href="assets/css/asistente.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&amp;family=Figtree:wght@400..600&amp;display=swap" media="print" id="fuentes">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&amp;family=Figtree:wght@400..600&amp;display=swap"></noscript>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"AccountingService","@id":"https://globalbusinesswork.com.co/#organizacion","name":"Global Business Work","legalName":"Global Business Work S.A.S.","url":"https://globalbusinesswork.com.co/","image":"https://globalbusinesswork.com.co/assets/brand/compartir.png","telephone":"+573208531175","address":{"@type":"PostalAddress","addressLocality":"Bogotá","addressCountry":"CO"},"areaServed":{"@type":"Country","name":"Colombia"},"knowsAbout":["Contabilidad","Outsourcing contable","Impuestos nacionales y distritales","Información exógena","Nómina electrónica","Auditoría externa","Revisoría fiscal"]}
 </script>
 <script src="config/sitio.js" defer></script>
+<script src="config/asistente.js" defer></script>
 <script src="assets/js/fuentes.js" defer></script>
 <script src="assets/js/analitica.js" defer></script>
 <script src="assets/js/mensajes.js" defer></script>
 <script src="assets/js/navegacion.js" defer></script>
 <script src="assets/js/movimiento.js" defer></script>
+<script src="assets/js/aurora.js" defer></script>
 <script src="assets/js/conversacion.js" defer></script>
+<script src="assets/js/asistente.js" defer></script>
 </head>
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
+<div class="aurora" aria-hidden="true"><canvas id="aurora"></canvas></div>
+<i class="progreso" id="progreso" aria-hidden="true"></i>
 
 <header class="cabecera" id="cabecera">
   <div class="marco">
@@ -79,8 +86,7 @@
     <div class="grabado" id="grabado" aria-hidden="true">
       <img class="giro" src="assets/images/orbitas.svg" alt="" width="1000" height="1000">
       <img class="giro inverso" src="assets/images/anillo.svg" alt="" width="1000" height="1000">
-      <img src="assets/images/disco.svg" alt="" width="1000" height="1000">
-      <div class="luz"></div>
+
       <img class="emblema" src="assets/brand/mundo.svg" alt="" width="288" height="220">
     </div>
     <div class="marco">
@@ -102,7 +108,7 @@
 
   <section class="nosotros" id="nosotros" aria-labelledby="t-nosotros">
     <div class="marco">
-      <h2 id="t-nosotros" class="tesis revela">Cada obligación tiene una fecha y un soporte. Nos ocupamos de ambos para que usted se ocupe del negocio.</h2>
+      <h2 id="t-nosotros" class="tesis">Cada obligación tiene una fecha y un soporte. Nos ocupamos de ambos para que usted se ocupe del negocio.</h2>
       <div class="valores">
         <div class="revela"><h3>Gestión integral</h3><p>Contabilidad, impuestos y nómina se coordinan entre sí, para que una misma cifra coincida en todos los informes y declaraciones.</p></div>
         <div class="revela"><h3>Calendario tributario</h3><p>Seguimos los vencimientos de la DIAN y de la Secretaría de Hacienda de Bogotá que le aplican a su empresa.</p></div>
@@ -114,7 +120,7 @@
   <section class="servicios" id="servicios" aria-labelledby="t-servicios">
     <div class="marco">
       <div class="titular revela">
-        <h2 id="t-servicios">Nuestros servicios</h2>
+        <h2 id="t-servicios" data-palabras>Nuestros servicios</h2>
         <p>Elija el que necesita y cuéntenos su caso. La conversación empieza con ese servicio ya marcado.</p>
       </div>
       <div>
@@ -132,7 +138,7 @@
 
   <section class="enfoque" id="enfoque" aria-labelledby="t-enfoque">
     <div class="marco cabeza">
-      <h2 id="t-enfoque" class="revela">Empezamos por conocer su operación.</h2>
+      <h2 id="t-enfoque" data-palabras>Empezamos por conocer su operación.</h2>
       <p class="revela">El alcance depende del tamaño de la empresa, de sus obligaciones y del estado de su información. Por eso lo definimos con usted antes de empezar.</p>
     </div>
     <div class="hebras" aria-hidden="true"><img src="assets/images/meridianos.svg" alt="" width="1200" height="240" loading="lazy"></div>
@@ -145,12 +151,25 @@
       </ol>
       <a class="boton boton-principal" href="#conversacion" data-reunion data-evento="reunion_clic" data-origen="enfoque">Solicite una reunión</a>
     </div>
+
+    <div class="marco digital" id="digital">
+      <div class="cabeza-digital">
+        <p class="antetitulo revela">Digitalización</p>
+        <h2 id="t-digital" data-palabras>Menos digitación. Más tiempo para revisar.</h2>
+        <p class="revela">Automatizamos lo repetitivo para dedicar el trabajo profesional a revisar, explicar y decidir con usted.</p>
+      </div>
+      <ul class="frentes">
+        <li class="revela"><h3>Facturas que se registran solas</h3><p>El Gestor de Facturas, desarrollado por Lion Consulting, lee las facturas electrónicas que llegan al correo y deja el registro contable listo para World Office o SAP Business One.</p><a class="texto" href="https://lionconsulting.com.co/gestor/index.html" rel="noopener">Conozca el Gestor de Facturas</a></li>
+        <li class="revela"><h3>Inteligencia artificial con criterio</h3><p>La usamos como apoyo en el análisis. Cada recomendación la revisa y respalda un profesional.</p></li>
+        <li class="revela"><h3>Atención desde donde esté</h3><p>Escríbanos por WhatsApp, cuéntenos su caso en la conversación guiada o reúnase con nosotros de forma virtual.</p></li>
+      </ul>
+    </div>
   </section>
 
   <section class="contacto" id="contacto" aria-labelledby="t-contacto">
     <div class="marco">
       <div class="directo">
-        <h2 id="t-contacto">Hablemos de su empresa.</h2>
+        <h2 id="t-contacto" data-palabras>Hablemos de su empresa.</h2>
         <p>Escríbanos o llámenos directamente. Si prefiere, cuéntenos primero su caso en la conversación guiada.</p>
         <ul class="canales">
           <li><a href="https://wa.me/573104575442?text=Hola%2C%20estoy%20interesado%20en%20los%20servicios%20de%20Global%20Business%20Work.%20Me%20gustar%C3%ADa%20conversar%20con%20un%20asesor." target="_blank" rel="noopener" data-wa="general" data-evento="whatsapp_clic" data-origen="contacto"><span>WhatsApp</span><b>Escribir a un asesor</b></a></li>
@@ -158,6 +177,7 @@
           <li><a href="tel:+573208531175" data-tel="0" data-evento="llamada_clic" data-origen="contacto"><span>Llamar a Ivonny Patiño</span><b>320 853 1175</b></a></li>
           <li><a href="tel:+573124826781" data-tel="1" data-evento="llamada_clic" data-origen="contacto"><span>Llamar a Edilberto León</span><b>312 482 6781</b></a></li>
         </ul>
+        <button class="texto asistente-invita" type="button" data-asistente hidden>¿Tiene una duda rápida? Pregúntele al asistente</button>
       </div>
 
       <div class="conversacion" id="conversacion">
@@ -258,5 +278,24 @@
   <a class="boton boton-principal" href="#contacto" data-evento="contacto_clic" data-origen="barra_movil">Hablemos de su empresa</a>
   <a class="boton boton-linea" href="https://wa.me/573104575442?text=Hola%2C%20estoy%20interesado%20en%20los%20servicios%20de%20Global%20Business%20Work.%20Me%20gustar%C3%ADa%20conversar%20con%20un%20asesor." target="_blank" rel="noopener" data-wa="general" data-evento="whatsapp_clic" data-origen="barra_movil">WhatsApp</a>
 </div>
+
+<aside class="ayudante" aria-label="Asistente de preguntas frecuentes">
+  <button class="abrir-asistente" id="abrir-asistente" type="button" aria-expanded="false" aria-controls="asistente" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8.5 10.5h.01M12 10.5h.01M15.5 10.5h.01"/></svg><span>¿Tiene preguntas?</span>
+  </button>
+  <dialog class="asistente" id="asistente" aria-labelledby="asistente-titulo">
+    <div class="asistente-cabeza">
+      <div><h2 id="asistente-titulo" tabindex="-1">Preguntas frecuentes</h2><p>Asistente automático. No guarda lo que escribe.</p></div>
+      <button class="cerrar-menu" id="cerrar-asistente" type="button" aria-label="Cerrar el asistente"><i></i><i></i></button>
+    </div>
+    <div class="asistente-mensajes" id="asistente-mensajes" role="log" aria-label="Conversación con el asistente" tabindex="0"></div>
+    <div class="asistente-temas" id="asistente-temas" role="group" aria-label="Preguntas sugeridas"></div>
+    <form class="asistente-form" id="asistente-form">
+      <label class="oculto" for="asistente-pregunta">Escriba su pregunta</label>
+      <input id="asistente-pregunta" type="text" maxlength="200" autocomplete="off" enterkeyhint="send" placeholder="Escriba su pregunta">
+      <button class="asistente-enviar" type="submit" aria-label="Enviar pregunta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+  </dialog>
+</aside>
 </body>
 </html>

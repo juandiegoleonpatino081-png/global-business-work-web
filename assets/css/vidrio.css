@@ -1,0 +1,118 @@
+/* Aurora y vidrio. Se carga después de sitio.css y define la apariencia de toda la página:
+   un solo fondo de aurora, fijo detrás del contenido, y paneles de vidrio limpio encima.
+   El vidrio usa las mismas reglas que el de Lion Consulting, en los colores de Global. Ver docs/DISENO.md */
+
+:root{
+  --vidrio:linear-gradient(115deg,rgba(255,255,255,.12),rgba(255,255,255,.04) 16%,rgba(255,255,255,.015) 34%,rgba(255,255,255,.015) 82%,rgba(255,255,255,.07));
+  --vidrio-borde:rgba(178,241,249,.28);
+  --vidrio-linea:rgba(178,241,249,.14);
+  --vidrio-sombra:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.12),0 18px 40px -24px rgba(0,0,0,.8);
+  --radio:22px;
+}
+
+/* Aurora: aurora.js la dibuja en el lienzo. El degradado se ve antes de que arranque y donde no hay WebGL.
+   100lvh evita que cambie de tamaño cuando el celular esconde su barra */
+.aurora{position:fixed;inset:0 0 auto;z-index:-1;height:100vh;height:100lvh;pointer-events:none;background:radial-gradient(55% 45% at 92% 38%,rgba(151,212,229,.24),transparent 72%),radial-gradient(50% 40% at 100% 85%,rgba(90,155,198,.26),transparent 70%),radial-gradient(60% 50% at 0% 100%,rgba(57,98,136,.5),transparent 72%)}
+.aurora canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s ease-out}
+.aurora canvas.lista{opacity:1}
+
+/* Línea de avance de la lectura */
+.progreso{position:fixed;inset:0 0 auto;z-index:50;height:2px;background:linear-gradient(90deg,var(--fondo),var(--acento),var(--acento-claro));transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* Paneles. No llevan backdrop-filter: la aurora ya es difusa y repetir el filtro en cada cuadro gasta batería */
+.valores>div,.frases,.pasos li,.frentes li,.canales,.conversacion,.cabecera .marco,.barra-movil{
+  background:var(--vidrio);
+  border:1px solid var(--vidrio-borde);
+  box-shadow:var(--vidrio-sombra);
+}
+
+/* Reflejo que sigue el cursor sobre el panel (--mx y --my vienen de movimiento.js) */
+.valores>div,.frases,.pasos li,.frentes li,.canales{position:relative}
+.valores>div::before,.frases::before,.pasos li::before,.frentes li::before,.canales::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(178,241,249,.10),transparent 72%);transition:opacity .4s}
+/* Destello que recorre el borde superior una vez, cuando el panel aparece */
+.valores>div::after,.pasos li::after,.frentes li::after{content:"";position:absolute;top:-1px;left:var(--radio);right:var(--radio);height:1px;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#fff,transparent) 0 0/40% 100% no-repeat}
+@media (hover:hover){
+  .valores>div:hover::before,.frases:hover::before,.pasos li:hover::before,.frentes li:hover::before,.canales:hover::before{opacity:1}
+}
+.anima .visto::after{animation:destello 1.6s var(--salida) calc(var(--d,0s) + .35s)}
+@keyframes destello{0%{opacity:0;background-position:-60% 0}25%{opacity:1}to{opacity:0;background-position:160% 0}}
+
+/* Botones */
+.boton{position:relative;overflow:hidden;border-radius:999px}
+.boton-linea{background:rgba(255,255,255,.05);border-color:rgba(178,241,249,.42)}
+.boton-principal{background-image:linear-gradient(100deg,var(--acento),var(--acento-claro));box-shadow:0 10px 34px -10px rgba(151,212,229,.6)}
+.boton-principal::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-110%);pointer-events:none}
+@media (hover:hover){.anima .boton-principal:hover::after{transform:translateX(110%);transition:transform .8s var(--salida)}}
+
+/* Cabecera flotante. Aquí sí hay desenfoque: por detrás pasa el texto de la página */
+.cabecera{padding:12px var(--borde) 0}
+.cabecera,.cabecera.fija{background:none;border:0}
+.cabecera .marco,.cabecera.fija .marco{max-width:1360px;padding:8px 8px 8px 22px;border-radius:999px}
+.cabecera .marco{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background-color .35s}
+.cabecera.fija .marco{background-color:rgba(14,30,46,.8)}
+@media (max-width:960px){.cabecera .marco,.cabecera.fija .marco{padding-right:14px}}
+@media (max-width:620px){.cabecera{padding:8px 10px 0}.cabecera .marco,.cabecera.fija .marco{padding:6px 12px 6px 16px}}
+.menu-movil{background:rgba(14,30,46,.95);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%)}
+.menu-movil nav a{border-color:var(--vidrio-linea)}
+
+/* Nosotros, pasos y digitalización */
+.valores{gap:clamp(16px,2vw,28px);perspective:1400px}
+.valores>div{padding:clamp(26px,3vw,40px);border-radius:var(--radio)}
+.pasos{gap:clamp(14px,1.8vw,24px);perspective:1400px}
+.pasos li{padding:clamp(22px,2.4vw,32px);border-radius:var(--radio)}
+.frentes li{padding:clamp(24px,2.8vw,38px);border-radius:var(--radio)}
+
+/* Servicios */
+.frases{border-radius:var(--radio);overflow:hidden}
+.frases a{padding-inline:clamp(20px,3vw,40px);border-color:var(--vidrio-linea)}
+.frases li:first-child a{border-top:0}
+.frases li:last-child a{border-bottom:0}
+@media (hover:hover){.frases a:hover{background:rgba(178,241,249,.06);padding-left:calc(clamp(20px,3vw,40px) + 12px)}}
+
+/* Contacto */
+.canales{padding-inline:clamp(18px,2.4vw,28px);border-radius:var(--radio)}
+.canales a{position:relative;border-color:var(--vidrio-linea)}
+.canales li:first-child a{border-top:0}
+.canales li:last-child a{border-bottom:0}
+/* El formulario lleva más fondo: ahí se escribe y se lee de cerca */
+.conversacion{border-radius:28px;background:var(--vidrio),rgba(14,30,46,.5)}
+@media (max-width:620px){.contacto{padding-bottom:var(--borde)}.conversacion{border-radius:var(--radio);margin-inline:0}}
+.avance-linea,.opciones label,.reunion{border-color:var(--vidrio-linea)}
+.avance-linea{height:2px;border-radius:2px;background:var(--vidrio-linea)}
+.campo input,.campo select,.campo textarea{border-color:rgba(178,241,249,.5);border-radius:12px;background-color:rgba(14,30,46,.55)}
+.campo select option{background:var(--noche)}
+
+/* Pie y barra del celular */
+.pie{background:rgba(14,30,46,.55);border-top:1px solid var(--vidrio-linea)}
+.barra-movil{border-width:1px 0 0;background:rgba(14,30,46,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+
+/* ---- Animaciones. .anima solo existe con JavaScript y movimiento permitido ---- */
+
+/* Titulares: las palabras suben una tras otra */
+.anima [data-palabras] .palabra{display:inline-block;opacity:0;transform:translateY(.55em) rotate(2.5deg);transform-origin:0 100%;transition:opacity .8s var(--salida),transform .9s var(--salida);transition-delay:calc(var(--i)*65ms)}
+.anima [data-palabras].visto .palabra{opacity:1;transform:none}
+/* Frase de Nosotros: cada palabra se enciende a medida que se avanza */
+.anima .tesis .palabra{opacity:.24;transition:opacity .5s}
+.anima .tesis .palabra.encendida{opacity:1}
+/* Tarjetas: aparecen, y con mouse se inclinan un poco hacia el cursor */
+.anima .valores>div,.anima .pasos li{transition:opacity .9s var(--salida) var(--d,0s),transform .9s var(--salida) var(--d,0s),rotate .5s var(--salida);rotate:var(--ex,0) var(--ey,0) 0 var(--giro,0deg)}
+/* Portada: el tejido gira con el desplazamiento y el grabado se queda un poco atrás */
+.anima .giro{rotate:calc(var(--avance,0)*38deg)}
+.anima .giro.inverso{rotate:calc(var(--avance,0)*-60deg)}
+.anima .grabado{translate:0 calc(var(--avance,0)*16vh)}
+.anima .emblema{animation:asienta 1.6s var(--salida) .15s backwards}
+@keyframes asienta{from{opacity:0;transform:translateY(26px)}}
+
+/* Si el visitante pide menos transparencia: paneles sólidos y sin aurora detrás del texto */
+@media (prefers-reduced-transparency:reduce){
+  .valores>div,.frases,.pasos li,.frentes li,.canales,.conversacion,.cabecera .marco,.cabecera.fija .marco,.barra-movil,.menu-movil,.pie{background:#18324b;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+
+/* Selectores del formulario con los colores de la marca; con contraste forzado quedan los del sistema */
+@media (forced-colors:none){
+  .opciones input,.marcar input{appearance:none;-webkit-appearance:none;border:1.5px solid var(--acento);background:rgba(14,30,46,.6) center/0 no-repeat;transition:background-size .25s,background-color .25s}
+  .opciones input[type=radio],.marcar input[type=radio]{border-radius:50%;background-image:radial-gradient(circle closest-side,var(--acento-claro) 86%,transparent)}
+  .opciones input[type=checkbox],.marcar input[type=checkbox]{border-radius:5px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230e1e2e' stroke-width='2.4'%3E%3Cpath d='M3 8.5l3.4 3.4L13 4.8'/%3E%3C/svg%3E")}
+  .opciones input[type=radio]:checked,.marcar input[type=radio]:checked{background-size:11px}
+  .opciones input[type=checkbox]:checked,.marcar input[type=checkbox]:checked{background-color:var(--acento);background-size:16px}
+}

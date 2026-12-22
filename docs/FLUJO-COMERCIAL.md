@@ -44,6 +44,12 @@ El visitante indica modalidad, fecha y franja como **preferencia**. Ningún text
 
 Todo está en `config/sitio.js`. Para un mensaje de WhatsApp distinto por sección, agregue una clave en `mensajes` y úsela en el enlace: `data-wa="clave"`.
 
+## Asistente de preguntas frecuentes
+
+El botón flotante abre un chat con respuestas preparadas en `config/asistente.js`. Reconoce palabras clave, no usa inteligencia artificial y **no envía ni guarda lo que se escribe**. Desde una respuesta se abre el formulario con el servicio ya marcado. Si no tiene respuesta lo dice, y ofrece llevar la pregunta a WhatsApp; ahí sí sale, cuando el visitante la envía. No da conceptos sobre casos particulares.
+
+Para cambiar una respuesta edite ese archivo; el encabezado explica cada campo. La firma debe revisar los textos, en especial el de la obligación de tener revisor fiscal.
+
 ## Asistente con IA
 
 **Evaluación:** para la primera versión, el formulario guiado basta. Ordena la necesidad, entrega un resumen al asesor y no tiene costo ni riesgo de respuestas equivocadas.
@@ -65,6 +71,8 @@ No hay ninguna herramienta activa. El sitio ya emite estos eventos:
 | `reunion_preparada` | Revisión con reunión | `modalidad` |
 | `canal_abierto`, `mensaje_copiado` | Último paso | `canal` |
 | `formulario_abandono` | Sale sin completar | `paso` |
+| `asistente_abierto`, `asistente_sin_respuesta` | Uso del asistente. Nunca incluye lo escrito | — |
+| `asistente_tema` | Tema respondido | `tema` (código) |
 
 `analitica.js` descarta cualquier dato fuera de una lista corta de códigos. Nombres, teléfonos, correos y mensajes no pasan.
 

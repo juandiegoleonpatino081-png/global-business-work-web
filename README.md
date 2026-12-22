@@ -1,6 +1,6 @@
 # Sitio web de Global Business Work
 
-Página comercial de Global Business Work S.A.S. Es un sitio estático (HTML, CSS y JavaScript sin dependencias ni compilación), preparado para GitHub Pages. **Todavía no está publicado:** <https://globalbusinesswork.com.co> sigue mostrando el sitio anterior.
+Página comercial de Global Business Work S.A.S. Es un sitio estático (HTML, CSS y JavaScript sin dependencias ni compilación), preparado para GitHub Pages. Está publicado en <https://juandiegoleonpatino081-png.github.io/global-business-work-web/>. El dominio <https://globalbusinesswork.com.co> todavía muestra el sitio anterior.
 
 ## Qué hay aquí
 
@@ -8,7 +8,8 @@ Página comercial de Global Business Work S.A.S. Es un sitio estático (HTML, CS
 | --- | --- |
 | `index.html` | Página comercial: estructura y textos |
 | `config/sitio.js` | WhatsApp, correo, teléfonos, servicios del formulario y política de datos |
-| `assets/css/` | `base.css` (sistema de diseño) y `sitio.css` (secciones) |
+| `config/asistente.js` | Preguntas y respuestas del asistente |
+| `assets/css/` | `base.css` (sistema de diseño), `sitio.css` (secciones), `vidrio.css` (aurora, vidrio y animaciones) y `asistente.css` |
 | `assets/js/` | Navegación, movimiento, mensajes, conversación guiada y analítica |
 | `assets/brand/`, `assets/images/` | Logo, mundo, iconos y trazos |
 | `tests/`, `.github/workflows/` | Pruebas automáticas |

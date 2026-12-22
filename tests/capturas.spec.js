@@ -7,7 +7,7 @@ test("capturas", async ({ page }, info) => {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(2500);
   await page.screenshot({ path: n("portada") });
-  await page.evaluate(() => document.querySelectorAll(".revela,.hebras").forEach((e) => e.classList.add("visto")));
+  await page.evaluate(() => document.querySelectorAll(".revela,.hebras,[data-palabras]").forEach((e) => e.classList.add("visto")));
   await page.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo({ top: y, behavior: "instant" }); await new Promise((r) => setTimeout(r, 120)); } scrollTo({ top: 0, behavior: "instant" }); });
   await page.waitForTimeout(3000);
   await page.screenshot({ path: n("completa"), fullPage: true });

@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 DESTINO="${1:-_sitio}"
 PUBLICOS=(
   index.html robots.txt sitemap.xml .nojekyll
-  config/sitio.js
+  config/sitio.js config/asistente.js
   assets/css assets/js assets/images assets/brand
 )
 rm -rf "./$DESTINO"
