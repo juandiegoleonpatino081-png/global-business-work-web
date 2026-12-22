@@ -1,4 +1,4 @@
-# PROPUESTA SIN ACTIVAR. Ver docs/DESPLIEGUE.md antes de moverla a .github/workflows/
+# Publica en GitHub Pages cada cambio que llega a main. Ver docs/DESPLIEGUE.md
 name: Publicar
 on:
   push:

@@ -6,16 +6,16 @@
 
 :root{
   --fondo:#396288;
+  --noche:#0e1e2e;            /* el mismo azul llevado a oscuro: fondo de toda la página */
   --fondo-2:#2f5577;
   --linea-oscura:#5d86ab;
-  --claro:#f6f7f8;
-  --linea-clara:#e3e3e3;
+  --linea-clara:rgba(151,212,229,.2);
   --tinta:#1f3a55;
-  --gris:#5e6268;
+  --gris:#dce7ef;
   --gris-sobre-fondo:#e1edf6;
   --acento:#97d4e5;
   --acento-claro:#b2f1f9;
-  --acento-tinta:#396288;
+  --acento-tinta:#97d4e5;
   --error:#ffd6cf;
 
   --titulares:"Titulares respaldo",system-ui,sans-serif;
@@ -32,15 +32,15 @@
   --aire:clamp(88px,13vw,184px);
   --borde:clamp(20px,4.5vw,64px);
   --salida:cubic-bezier(.2,.9,.25,1);
-  color-scheme:light;
+  color-scheme:dark;
 }
 /* fuentes.js agrega la clase cuando ambas están listas y nadie está tocando la página */
 :root.con-fuentes{--titulares:"Figtree","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}
 @media (scripting:none){:root{--titulares:"Figtree","Titulares respaldo",system-ui,sans-serif;--texto:"Hanken Grotesk","Texto respaldo",system-ui,sans-serif}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--fondo);color:var(--tinta);font:400 1.0625rem/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:100px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--noche);color:#fff;font:400 1.0625rem/1.6 var(--texto);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,fieldset{margin:0;padding:0}
 ul,ol{list-style:none}
 fieldset{border:0;min-width:0}
@@ -70,7 +70,7 @@ h3[tabindex]:focus{outline:none}
 }
 
 /* Revelado al desplazarse. La clase .anima solo existe si hay JavaScript y movimiento permitido */
-.anima .revela{opacity:0;transform:translateY(22px);transition:opacity .9s var(--salida),transform .9s var(--salida)}
+.anima .revela{opacity:0;transform:translateY(22px);transition:opacity .9s var(--salida) var(--d,0s),transform .9s var(--salida) var(--d,0s)}
 .anima .revela.visto{opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){

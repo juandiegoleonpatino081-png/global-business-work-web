@@ -222,6 +222,54 @@ test("respeta movimiento reducido", async ({ page }) => {
   await expect(page.locator(".frases a").last()).toHaveCSS("opacity", "1");
 });
 
+test("digitalización: dos frentes, y la página no ofrece lo que la firma excluyó", async ({ page }) => {
+  await page.goto("/#digital");
+  await expect(page.locator("#t-digital")).toHaveText("Menos digitación. Más tiempo para revisar.");
+  await expect(page.locator("#digital .frentes li")).toHaveCount(2);
+  await expect(page.locator("#digital .frentes li").first()).toHaveCSS("opacity", "1");
+  for (const f of ["index.html", "config/asistente.js", "config/sitio.js"]) expect(fs.readFileSync(path.join(raiz, f), "utf8"), f).not.toMatch(/gestor|world office|\bsap\b|alquil/i);
+});
+
+// Historia de «Nosotros»: avanza con el desplazamiento
+const avanzar = (page, q) => page.evaluate((q) => {
+  const h = document.getElementById("nosotros");
+  scrollTo({ top: h.offsetTop + q * (h.offsetHeight - innerHeight), behavior: "instant" });
+}, q);
+
+test("la historia avanza al desplazarse y se puede saltar", async ({ page }) => {
+  test.slow();
+  await page.goto("/");
+  await expect(page.locator("#nosotros")).toHaveClass(/viva/);
+  const capitulos = page.locator("#nosotros .capitulo");
+  await expect(capitulos).toHaveCount(5);
+  for (let i = 0; i < 5; i++) {
+    await avanzar(page, (i + 0.5) / 5);
+    await expect(capitulos.nth(i)).toHaveClass(/activo/, { timeout: 15000 });
+    await expect(capitulos.nth(i)).toHaveCSS("opacity", "1", { timeout: 15000 });
+    await expect(page.locator("#nosotros .capitulo.activo")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
+  }
+  await avanzar(page, 1);
+  await expect(page.locator(".sintesis")).toHaveCSS("opacity", "1", { timeout: 15000 });
+  await avanzar(page, 0.3);
+  await page.getByRole("link", { name: "Ir a los servicios" }).click();
+  await expect(page.locator("#servicios")).toBeInViewport();
+});
+
+test("la historia queda como texto con movimiento reducido y en pantallas muy bajas", async ({ page }) => {
+  const quieta = async () => {
+    await expect(page.locator("#nosotros")).not.toHaveClass(/viva/);
+    for (const c of await page.locator("#nosotros .capitulo").all()) { await c.scrollIntoViewIfNeeded(); await expect(c).toHaveCSS("opacity", "1"); }
+  };
+  await page.setViewportSize({ width: 844, height: 390 });
+  await page.goto("/");
+  await quieta();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.reload();
+  await quieta();
+});
+
 test("sin enlaces rotos y con recursos presentes", async ({ page, request }) => {
   await page.goto("/");
   const refs = await page.evaluate(() => [...document.querySelectorAll("[href],[src]")].map((e) => e.getAttribute("href") || e.getAttribute("src")));

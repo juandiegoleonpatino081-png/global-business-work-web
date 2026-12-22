@@ -4,13 +4,14 @@
 
 `index.html` contiene todo el texto y funciona sin JavaScript. Los scripts se cargan con `defer`, en este orden, y comparten el objeto `window.GBW`:
 
-1. `config/sitio.js`: datos comerciales.
+1. `config/sitio.js`: datos comerciales. `config/asistente.js`: preguntas y respuestas del asistente.
 2. `fuentes.js`: aplica las fuentes sin mover la página bajo el dedo.
 3. `analitica.js`: reparte eventos a los proveedores conectados (hoy ninguno).
 4. `mensajes.js`: valida, limpia y redacta. No toca la página.
 5. `navegacion.js`: cabecera, menú, barra móvil y contactos desde la configuración.
-6. `movimiento.js`: revelado y luz de la portada.
+6. `movimiento.js`: revelado, titulares por palabras, avance y reflejo de los paneles. `historia.js`: escena de «Nosotros» y anillo de luz. `aurora.js`: fondo de toda la página en WebGL.
 7. `conversacion.js`: formulario de tres pasos, revisión y envío.
+8. `asistente.js`: preguntas frecuentes, con respuestas preparadas y sin servidor.
 
 ## Decisiones
 
