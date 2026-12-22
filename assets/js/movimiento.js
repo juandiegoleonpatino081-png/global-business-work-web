@@ -30,10 +30,9 @@
   todos(".revela, .hebras, [data-palabras]").forEach(function (el) { io.observe(el); });
 
   /* El giro se detiene cuando la portada no está a la vista */
-  var grabado = document.getElementById("grabado"), portada = document.getElementById("inicio"), enPortada = true;
+  var grabado = document.getElementById("grabado"), portada = document.getElementById("inicio");
   new IntersectionObserver(function (es) {
-    enPortada = es[es.length - 1].isIntersecting;
-    grabado.classList.toggle("pausa", !enPortada);
+    grabado.classList.toggle("pausa", !es[es.length - 1].isIntersecting);
   }).observe(portada);
 
   /* Lo que depende del desplazamiento se calcula una sola vez por cuadro */
@@ -42,7 +41,7 @@
     pendiente = false;
     var alto = window.innerHeight, total = raiz.scrollHeight - alto;
     progreso.style.transform = "scaleX(" + (total > 0 ? Math.min(1, window.scrollY / total) : 0).toFixed(4) + ")";
-    if (enPortada) grabado.style.setProperty("--avance", Math.min(1.2, window.scrollY / alto).toFixed(3));
+    if (window.scrollY < alto * 1.3) grabado.style.setProperty("--avance", Math.min(1.2, window.scrollY / alto).toFixed(3));
     if (encendidas < frase.length) {
       /* La frase se enciende mientras sube del 88 % al 50 % de la pantalla, y ya no se apaga */
       var avance = (alto * 0.88 - tesis.getBoundingClientRect().top) / (alto * 0.38);

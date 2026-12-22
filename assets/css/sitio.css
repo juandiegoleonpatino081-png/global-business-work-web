@@ -18,6 +18,7 @@
 .cerrar-menu i:first-child{transform:rotate(45deg)}
 .cerrar-menu i:last-child{transform:rotate(-45deg)}
 @media (min-width:961px){.abrir-menu{display:none}}
+@media (min-width:961px) and (max-width:1180px){.menu{gap:20px}.menu a,.cabecera .boton-menor{white-space:nowrap}}
 @media (max-width:960px){.menu{display:none}}
 @media (max-width:620px){.cabecera .boton-menor{display:none}.cabecera .marco{padding-block:12px}}
 
@@ -128,9 +129,7 @@
 .frentes li{display:grid;gap:12px}
 .frentes h3{font-size:var(--t-sub)}
 .frentes p{max-width:36em;font-size:var(--t-cuerpo)}
-.frentes .texto{justify-self:start;display:inline-flex;align-items:center;margin-left:-4px}
 .frentes li:nth-child(2){--d:.1s}
-.frentes li:nth-child(3){--d:.2s}
 @media (max-width:900px){.digital{grid-template-columns:minmax(0,1fr)}.cabeza-digital{position:static}}
 
 /* Contacto */

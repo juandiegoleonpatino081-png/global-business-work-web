@@ -23,7 +23,6 @@ test("responde lo que se le pregunta con otras palabras", async ({ page }) => {
     ["¿Pueden llevar la contabilidad y la revisoría fiscal?", "No a la misma empresa"],
     ["cuanto debo pagar de renta", "Eso depende de su caso"],
     ["qué hacen con mis datos", "no se envía ni se guarda"],
-    ["q es el gestor de facturas", "World Office o SAP"],
     ["puedo hablar con una persona?", "310 457 5442"],
     ["eres un robot?", "No soy una persona"]
   ]) await expect(await preguntar(page, pregunta), pregunta).toContainText(esperado);
@@ -32,8 +31,8 @@ test("responde lo que se le pregunta con otras palabras", async ({ page }) => {
 test("no inventa: lo que la firma no confirmó lo lleva a un asesor con la pregunta escrita", async ({ page }) => {
   await page.goto("/");
   await abrir(page);
-  // El alquiler de oficinas no debe ofrecerse en la página. Ver docs/AVANCE.md
-  for (const pregunta of ["¿Alquilan oficinas?", "¿Va a llover mañana?"]) {
+  // El alquiler de oficinas y el Gestor de Facturas no deben ofrecerse en la página
+  for (const pregunta of ["¿Alquilan oficinas?", "¿Qué es el gestor de facturas?", "¿Va a llover mañana?"]) {
     const r = await preguntar(page, pregunta);
     await expect(r).toContainText("prefiero no adivinar");
     const href = await r.getByRole("link", { name: "Preguntar por WhatsApp" }).getAttribute("href");

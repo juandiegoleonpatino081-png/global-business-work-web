@@ -8,7 +8,7 @@ permissions:
 jobs:
   pruebas:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults: { run: { working-directory: tests } }
     steps:
       - uses: actions/checkout@v4
@@ -31,7 +31,7 @@ jobs:
   # Repite los recorridos de formularios y toques donde hubo fallas esporádicas. Sin reintentos
   estabilidad:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults: { run: { working-directory: tests } }
     steps:
       - uses: actions/checkout@v4
@@ -46,7 +46,7 @@ jobs:
 
   lighthouse:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

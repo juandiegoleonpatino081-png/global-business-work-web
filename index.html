@@ -27,6 +27,7 @@
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/sitio.css">
 <link rel="stylesheet" href="assets/css/vidrio.css">
+<link rel="stylesheet" href="assets/css/historia.css">
 <link rel="stylesheet" href="assets/css/asistente.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&amp;family=Figtree:wght@400..600&amp;display=swap" media="print" id="fuentes">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..600&amp;family=Figtree:wght@400..600&amp;display=swap"></noscript>
@@ -40,6 +41,7 @@
 <script src="assets/js/mensajes.js" defer></script>
 <script src="assets/js/navegacion.js" defer></script>
 <script src="assets/js/movimiento.js" defer></script>
+<script src="assets/js/historia.js" defer></script>
 <script src="assets/js/aurora.js" defer></script>
 <script src="assets/js/conversacion.js" defer></script>
 <script src="assets/js/asistente.js" defer></script>
@@ -47,6 +49,7 @@
 <body>
 <a class="salto" href="#contenido">Ir al contenido</a>
 <div class="aurora" aria-hidden="true"><canvas id="aurora"></canvas></div>
+<canvas class="trazo" id="trazo" aria-hidden="true"></canvas>
 <i class="progreso" id="progreso" aria-hidden="true"></i>
 
 <header class="cabecera" id="cabecera">
@@ -106,13 +109,22 @@
     </div>
   </section>
 
-  <section class="nosotros" id="nosotros" aria-labelledby="t-nosotros">
-    <div class="marco">
-      <h2 id="t-nosotros" class="tesis">Cada obligación tiene una fecha y un soporte. Nos ocupamos de ambos para que usted se ocupe del negocio.</h2>
-      <div class="valores">
-        <div class="revela"><h3>Gestión integral</h3><p>Contabilidad, impuestos y nómina se coordinan entre sí, para que una misma cifra coincida en todos los informes y declaraciones.</p></div>
-        <div class="revela"><h3>Calendario tributario</h3><p>Seguimos los vencimientos de la DIAN y de la Secretaría de Hacienda de Bogotá que le aplican a su empresa.</p></div>
-        <div class="revela"><h3>Cifras con soporte</h3><p>Los registros y las declaraciones se apoyan en documentos que su empresa puede consultar.</p></div>
+  <section class="nosotros historia" id="nosotros" aria-labelledby="t-nosotros">
+    <div class="escena" id="escena">
+      <p class="gigante" aria-hidden="true">fecha</p>
+      <p class="gigante" aria-hidden="true">soporte</p>
+      <div class="marco">
+        <div class="capitulos">
+          <div class="capitulo apertura"><h2 id="t-nosotros" class="tesis">Cada obligación tiene una fecha y un soporte.</h2><p>Facturas, nómina, impuestos y requerimientos llegan al mismo tiempo.</p></div>
+          <div class="valores">
+            <div class="capitulo revela"><h3>Gestión integral</h3><p>Contabilidad, impuestos y nómina se coordinan entre sí, para que una misma cifra coincida en todos los informes y declaraciones.</p></div>
+            <div class="capitulo revela"><h3>Calendario tributario</h3><p>Seguimos los vencimientos de la DIAN y de la Secretaría de Hacienda de Bogotá que le aplican a su empresa.</p></div>
+            <div class="capitulo revela"><h3>Cifras con soporte</h3><p>Los registros y las declaraciones se apoyan en documentos que su empresa puede consultar.</p></div>
+          </div>
+          <div class="capitulo cierre"><p class="remate">Nos ocupamos de la fecha y del soporte, para que usted se ocupe del negocio.</p></div>
+        </div>
+        <div class="momentos" id="momentos" aria-hidden="true"></div>
+        <a class="texto saltar" href="#servicios">Ir a los servicios</a>
       </div>
     </div>
   </section>
@@ -159,7 +171,6 @@
         <p class="revela">Automatizamos lo repetitivo para dedicar el trabajo profesional a revisar, explicar y decidir con usted.</p>
       </div>
       <ul class="frentes">
-        <li class="revela"><h3>Facturas que se registran solas</h3><p>El Gestor de Facturas, desarrollado por Lion Consulting, lee las facturas electrónicas que llegan al correo y deja el registro contable listo para World Office o SAP Business One.</p><a class="texto" href="https://lionconsulting.com.co/gestor/index.html" rel="noopener">Conozca el Gestor de Facturas</a></li>
         <li class="revela"><h3>Inteligencia artificial con criterio</h3><p>La usamos como apoyo en el análisis. Cada recomendación la revisa y respalda un profesional.</p></li>
         <li class="revela"><h3>Atención desde donde esté</h3><p>Escríbanos por WhatsApp, cuéntenos su caso en la conversación guiada o reúnase con nosotros de forma virtual.</p></li>
       </ul>

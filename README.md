@@ -9,7 +9,7 @@ Página comercial de Global Business Work S.A.S. Es un sitio estático (HTML, CS
 | `index.html` | Página comercial: estructura y textos |
 | `config/sitio.js` | WhatsApp, correo, teléfonos, servicios del formulario y política de datos |
 | `config/asistente.js` | Preguntas y respuestas del asistente |
-| `assets/css/` | `base.css` (sistema de diseño), `sitio.css` (secciones), `vidrio.css` (aurora, vidrio y animaciones) y `asistente.css` |
+| `assets/css/` | `base.css` (sistema de diseño), `sitio.css` (secciones), `vidrio.css` (aurora, vidrio y animaciones), `historia.css` (escena de «Nosotros») y `asistente.css` |
 | `assets/js/` | Navegación, movimiento, mensajes, conversación guiada y analítica |
 | `assets/brand/`, `assets/images/` | Logo, mundo, iconos y trazos |
 | `tests/`, `.github/workflows/` | Pruebas automáticas |

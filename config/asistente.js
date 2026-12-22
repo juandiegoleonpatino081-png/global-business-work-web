@@ -109,20 +109,14 @@ window.GBW.asistente = {
     {
       id: "digitalizacion", pregunta: "¿Cómo usan la tecnología?",
       claves: ["digital", "tecnolog", "automatiz", "software", "digitar", "digitacion"],
-      respuesta: ["Automatizamos lo repetitivo para dedicar el trabajo profesional a revisar, explicar y decidir con usted. Por ejemplo, con el Gestor de Facturas, que evita digitar las facturas de proveedores."],
-      enlaces: [{ texto: "Ver digitalización", href: "#digital" }], sigue: ["gestor", "ia"]
-    },
-    {
-      id: "gestor", pregunta: "¿Qué es el Gestor de Facturas?",
-      claves: ["gestor", "factura", "sap", "xml", "proveedor", "gestor de facturas", "world office", "sap business one"],
-      respuesta: ["El Gestor de Facturas es una herramienta desarrollada por Lion Consulting. Lee las facturas electrónicas que llegan al correo y deja el registro contable listo para World Office o SAP Business One."],
-      enlaces: [{ texto: "Conocer el Gestor de Facturas", href: "https://lionconsulting.com.co/gestor/index.html" }], sigue: ["ia", "contacto"]
+      respuesta: ["Automatizamos lo repetitivo para dedicar el trabajo profesional a revisar, explicar y decidir con usted."],
+      enlaces: [{ texto: "Ver digitalización", href: "#digital" }], sigue: ["ia", "contacto"]
     },
     {
       id: "ia", pregunta: "¿Usan inteligencia artificial?",
       claves: ["inteligencia artificial", "ia", "robot", "bot", "chatgpt", "eres una persona", "es una persona", "eres un robot"],
       respuesta: ["La firma usa inteligencia artificial como apoyo en el análisis. Cada recomendación la revisa y respalda un profesional.", "Yo soy más sencillo: un asistente automático con respuestas preparadas. No soy una persona."],
-      sigue: ["contacto", "gestor"]
+      sigue: ["contacto", "digitalizacion"]
     },
     {
       id: "datos", pregunta: "¿Qué pasa con mis datos?",

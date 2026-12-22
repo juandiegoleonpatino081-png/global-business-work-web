@@ -9,7 +9,7 @@
 3. `analitica.js`: reparte eventos a los proveedores conectados (hoy ninguno).
 4. `mensajes.js`: valida, limpia y redacta. No toca la página.
 5. `navegacion.js`: cabecera, menú, barra móvil y contactos desde la configuración.
-6. `movimiento.js`: revelado, titulares por palabras, avance y reflejo de los paneles. `aurora.js`: fondo de toda la página en WebGL.
+6. `movimiento.js`: revelado, titulares por palabras, avance y reflejo de los paneles. `historia.js`: escena de «Nosotros» y anillo de luz. `aurora.js`: fondo de toda la página en WebGL.
 7. `conversacion.js`: formulario de tres pasos, revisión y envío.
 8. `asistente.js`: preguntas frecuentes, con respuestas preparadas y sin servidor.
 

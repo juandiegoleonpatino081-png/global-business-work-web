@@ -14,7 +14,7 @@
   var CUADRO = 1000 / 30;  /* 30 cuadros por segundo */
   var INICIO = 40;         /* segundo desde el que arranca: una composición ya formada */
   var CAJAS = 12;          /* bloques de texto que se protegen a la vez */
-  var LEGIBLES = ".mensaje > *, .pie-portada p, .tesis, .valores > div, .titular, .frases, .independencia, .enfoque .cabeza > *, .pasos li, .cabeza-digital, .frentes li, .directo > *, .conversacion, .pie .marco";
+  var LEGIBLES = ".mensaje > *, .pie-portada p, .capitulo, .saltar, .titular, .frases, .independencia, .enfoque .cabeza > *, .pasos li, .cabeza-digital, .frentes li, .directo > *, .conversacion, .pie .marco";
 
   var VERTICES = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
   var FRAGMENTOS = [
@@ -71,7 +71,7 @@
     /* Detrás de los textos, los paneles y el menú, la luz se atenúa */
     "float margen=.15*min(u_tam.x,u_tam.y),libre=1.;",
     "for(int i=0;i<" + CAJAS + ";i++)libre=min(libre,lejos(u_cajas[i],margen));",
-    "float paso=mix(.26,1.,libre)*mix(.5,1.,smoothstep(u_menu*.8,u_menu*2.2,u_tam.y-gl_FragCoord.y));",
+    "float paso=mix(.23,1.,libre)*mix(.5,1.,smoothstep(u_menu*.8,u_menu*2.2,u_tam.y-gl_FragCoord.y));",
     "color=mix(NOCHE*1.15,color*mix(vec3(.70,.90,1.10),vec3(1.),paso),paso);", /* al atenuarse tira al azul, no al gris */
     /* Grano mínimo para que el degradado no se vea en franjas */
     "color+=(azar(gl_FragCoord.xy+fract(u_t))-.5)/200.;",

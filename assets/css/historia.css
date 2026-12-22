@@ -1,0 +1,113 @@
+/* Historia de «Nosotros». Primero, la versión quieta: título, tres tarjetas y cierre. Es la que se ve sin
+   JavaScript, con movimiento reducido y en pantallas muy bajas. Después, .viva: la escena que avanza al
+   desplazarse. historia.js pone la clase y mueve las piezas. Ver docs/DISENO.md */
+
+.apertura p{max-width:34em;margin-top:20px;color:var(--gris);font-size:var(--t-intro);line-height:1.5}
+.cierre{margin-top:clamp(40px,6vw,88px)}
+.remate{max-width:19em;font-family:var(--titulares);font-size:var(--t-m);line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.gigante,.momentos,.saltar{display:none}
+
+/* Anillo de luz: lienzo fijo entre la aurora y el contenido. Reemplaza al tejido plano de la portada */
+.trazo{position:fixed;inset:0 0 auto;z-index:-1;width:100%;height:100vh;height:100lvh;pointer-events:none;opacity:0;transition:opacity 1.4s ease-out .3s}
+.trazo.listo{opacity:1}
+.con-trazo .giro:not(.inverso){display:none}
+
+/* ---- Escena ---- */
+.historia.viva{height:480vh;padding:0;scroll-margin-top:-100px} /* el enlace del menú cae justo donde empieza la escena */
+.viva .escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.viva .escena>.marco{position:relative;z-index:2;height:100%}
+.viva .capitulos{display:grid;align-content:center;width:min(37%,500px);height:100%;padding-top:40px}
+.viva .valores{display:contents}
+.historia.viva .capitulo{grid-area:1/1;align-self:center;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;rotate:none;opacity:0;pointer-events:none;transform:translateY(36px);transition:opacity .22s,transform .7s var(--salida)}
+.historia.viva .capitulo::before,.historia.viva .capitulo::after{content:none}
+.historia.viva .capitulo.pasado{transform:translateY(-36px)}
+.historia.viva .capitulo.activo{opacity:1;pointer-events:auto;transform:none;transition:opacity .45s .2s,transform .7s var(--salida) .12s}
+.viva .capitulo h2,.viva .remate{max-width:none;font-size:clamp(2.1rem,3.7vw,3.6rem);line-height:1.06}
+.viva .capitulo h3{margin-bottom:20px;font-size:clamp(2.1rem,3.7vw,3.6rem)}
+.viva .capitulo p:not(.remate){font-size:var(--t-intro);line-height:1.5}
+
+/* Palabra gigante recortada, de fondo */
+.viva .gigante{display:block;position:absolute;left:0;bottom:-.17em;margin:0;font:500 clamp(190px,33vw,620px)/.8 var(--titulares);letter-spacing:-.06em;white-space:nowrap;color:transparent;background:linear-gradient(180deg,rgba(151,212,229,.2),rgba(151,212,229,.015) 82%);-webkit-background-clip:text;background-clip:text;transform:translate3d(calc(8vw - var(--p,0)*46vw),0,0);transition:opacity .7s;user-select:none}
+.viva .gigante+.gigante{opacity:0;transform:translate3d(calc(34vw - var(--p,0)*46vw),0,0)}
+.segunda .gigante{opacity:0}
+.segunda .gigante+.gigante{opacity:1}
+
+/* Piezas de vidrio */
+.piezas{display:none}
+.viva .piezas{display:block;position:absolute;inset:0;z-index:1;pointer-events:none}
+.pieza{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;width:var(--pw);height:var(--ph);margin:calc(var(--ph)/-2) 0 0 calc(var(--pw)/-2);padding:0 16px;border:1px solid var(--vidrio-borde);border-radius:16px;background:var(--vidrio),rgba(24,48,71,.9);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 20px 40px -22px rgba(0,0,0,.9);font:500 1.0625rem/1.2 var(--texto);opacity:0;will-change:transform;transition:border-color .5s,box-shadow .5s}
+.pieza span{flex:1;min-width:0;text-wrap:balance}
+.pieza i{position:relative;flex:none;width:18px;height:18px;border:1.5px solid rgba(178,241,249,.5);border-radius:50%;transition:background-color .4s,border-color .4s,box-shadow .4s}
+.pieza .soporte{border-radius:5px}
+.pieza .soporte::after,.sintesis em::before{content:"";position:absolute;left:4.5px;top:1px;width:4px;height:8px;border:solid var(--noche);border-width:0 2px 2px 0;transform:rotate(45deg);opacity:0;transition:opacity .3s .1s}
+.con-fecha .fecha,.con-soporte .soporte{border-color:var(--acento-claro);background-color:var(--acento-claro);box-shadow:0 0 16px rgba(178,241,249,.7)}
+.con-soporte .soporte::after{opacity:1}
+.con-soporte{border-color:rgba(178,241,249,.7)}
+.columna{position:absolute;left:0;top:0;font:600 1.0625rem/1 var(--texto);color:var(--acento-claro);white-space:nowrap;opacity:0}
+
+/* Panel que reúne todo al final */
+.sintesis{position:absolute;display:grid;gap:0;width:min(440px,calc(100vw - 32px));padding:clamp(22px,2.6vw,36px);border:1px solid var(--vidrio-borde);border-radius:28px;background:var(--vidrio),rgba(20,42,62,.8);box-shadow:var(--vidrio-sombra),0 0 90px -20px rgba(151,212,229,.45);opacity:0}
+.sintesis img{width:76px;height:auto;margin-bottom:18px}
+.sintesis strong{margin-bottom:12px;font:400 var(--t-m)/1.1 var(--titulares);letter-spacing:-.025em}
+.sintesis p{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:18px;padding:12px 0;border-top:1px solid var(--vidrio-linea);font-size:1.0625rem}
+.sintesis p span{font-weight:600}
+.sintesis em{position:relative;padding-left:25px;color:var(--gris);font-style:normal}
+.sintesis em::after{content:"";position:absolute;z-index:-1;left:0;top:50%;width:17px;height:17px;margin-top:-8.5px;border-radius:50%;background:var(--acento-claro)}
+.sintesis em::before{left:6.5px;top:50%;margin-top:-6px;opacity:1}
+
+/* Avance de la historia y salida directa */
+.viva .momentos{display:flex;gap:8px;position:absolute;left:var(--borde);bottom:76px}
+.momentos i{width:34px;height:3px;border-radius:3px;background:rgba(178,241,249,.22);transition:background-color .4s}
+.momentos .listo{background:var(--acento-claro)}
+.viva .saltar{display:inline-flex;align-items:center;position:absolute;left:var(--borde);bottom:24px;padding:0}
+
+/* Con piezas angostas los indicadores van sobre el borde: el texto usa todo el ancho */
+@media (max-width:1240px){
+  .pieza i{position:absolute;top:-9px;right:34px;background-color:var(--noche)}
+  .pieza .soporte{right:10px}
+}
+@media (max-width:960px){
+  .historia.viva{height:430vh}
+  .viva .capitulos{align-content:start;width:auto;max-width:620px;padding-top:92px}
+  .historia.viva .capitulo{align-self:start}
+  .viva .capitulo h2,.viva .remate{font-size:clamp(1.85rem,6.4vw,3rem)}
+  .viva .capitulo h3{margin-bottom:10px;font-size:clamp(1.7rem,6vw,2.8rem)}
+  .viva .capitulo p:not(.remate){font-size:1.125rem;line-height:1.42}
+  .viva .apertura p{margin-top:12px}
+  .pieza{gap:5px;padding:0 9px;border-radius:12px;font-size:.9375rem;line-height:1.12}
+  .pieza i{width:13px;height:13px}
+  .pieza .soporte{border-radius:4px}
+  .pieza .soporte::after{left:3px;top:0;width:3px;height:6px}
+  .pieza i{top:-7px;right:26px}
+  .pieza .soporte{right:8px}
+  .columna{font-size:1rem}
+  .viva .gigante{bottom:120px;font-size:46vw}
+  .viva .momentos{bottom:138px}
+  .viva .saltar{bottom:84px}
+}
+@media (min-width:621px) and (max-width:960px){.pieza{padding:0 14px;font-size:1.0625rem}.viva .capitulos{padding-top:116px}.viva .momentos{bottom:76px}.viva .saltar{bottom:24px}}
+@media (max-width:374px){
+  .sintesis p{gap:11px}
+  .sintesis em{padding-left:23px}
+}
+@media (max-width:349px){
+  .pieza i{top:-10px}
+  .pieza{padding:0 7px;font-size:.875rem}
+  .columna{font-size:.9375rem}
+  .sintesis p{gap:9px;font-size:.9375rem}
+}
+/* Celulares bajos: el panel final se compacta para no tocar la frase */
+@media (max-width:960px) and (max-height:720px){
+  .viva .capitulos{padding-top:92px}
+  .sintesis{grid-template-columns:auto 1fr;align-items:center;column-gap:14px;padding:14px 18px 8px;border-radius:22px}
+  .sintesis img{width:44px;margin-bottom:10px}
+  .sintesis strong{margin-bottom:10px;font-size:clamp(1.2rem,6vw,1.375rem)}
+  .sintesis p{grid-column:1/-1;padding:8px 0}
+}
+@media (max-width:960px) and (max-height:600px){.sintesis{padding-top:10px}.sintesis img,.sintesis strong{margin-bottom:6px}.sintesis p{padding:6px 0}}
+@media (prefers-reduced-transparency:reduce){.pieza,.sintesis{background:#18324b}}
+@media print{
+  .trazo,.viva .piezas,.viva .gigante,.viva .momentos,.viva .saltar{display:none}
+  .historia.viva,.viva .escena,.viva .escena>.marco,.viva .capitulos{position:static;height:auto;width:auto}
+  .viva .capitulos{display:block}.historia.viva .capitulo{opacity:1;transform:none;margin-bottom:24px}
+}
