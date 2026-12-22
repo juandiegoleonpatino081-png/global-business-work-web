@@ -105,6 +105,15 @@ test("el guion está completo: temas, destinos, servicios y acciones existen", a
   expect(fallas).toEqual([]);
 });
 
+test("con el celular acostado las respuestas se alcanzan a leer", async ({ page }) => {
+  await page.setViewportSize({ width: 740, height: 360 });
+  await page.goto("/");
+  await abrir(page);
+  await page.locator('#asistente-temas [data-tema="costo"]').click();
+  expect(await page.locator("#asistente-mensajes").evaluate((e) => e.clientHeight)).toBeGreaterThanOrEqual(150);
+  await expect(page.getByLabel("Escriba su pregunta")).toBeInViewport({ ratio: 1 });
+});
+
 test("accesible con el panel abierto y sin desbordar", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");

@@ -47,5 +47,15 @@
   .pie-portada{padding-right:60px}
   .asistente{inset:auto 0 0;width:100%;height:min(720px,calc(100vh - 56px));height:min(720px,calc(100dvh - 56px));border-width:1px 0 0;border-radius:24px 24px 0 0}
 }
+/* Celular acostado o ventana muy baja: el panel usa toda la altura y las sugerencias van en una sola fila */
+@media (max-height:560px){
+  .asistente{inset:8px 8px 8px auto;width:min(560px,calc(100vw - 16px));height:auto;border-width:1px;border-radius:20px}
+  .asistente-cabeza{padding:4px 6px 4px 18px}
+  .asistente-cabeza div{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 12px}
+  .asistente-mensajes{padding:12px 18px}
+  .asistente-temas{flex-wrap:nowrap;overflow-x:auto;padding:4px 18px 8px;scrollbar-width:none}
+  .asistente-temas button{flex:none}
+  .asistente-form{padding:6px 12px}
+}
 @media (prefers-reduced-transparency:reduce){.abrir-asistente,.asistente{background:#18324b;-webkit-backdrop-filter:none;backdrop-filter:none}}
 @media print{.ayudante{display:none!important}}
